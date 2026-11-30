@@ -165,7 +165,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[dev] -c "$RUNNER_TEMP/ci-constraints.txt"
 
@@ -321,7 +321,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[dev] -c "$RUNNER_TEMP/ci-constraints.txt"
 
@@ -408,7 +408,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[dev] -c "$RUNNER_TEMP/ci-constraints.txt"
 
@@ -562,7 +562,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e . -c "$RUNNER_TEMP/ci-constraints.txt"
         pip install 'black==24.10.0' 'ruff==0.15.21' 'bandit[toml]==1.9.4'
@@ -715,7 +715,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[software] -c "$RUNNER_TEMP/ci-constraints.txt"
 

@@ -20,8 +20,8 @@ We are committed to providing a welcoming and inclusive environment. Please be r
 
 ### Prerequisites
 
-- The CPython 3.12 patch in `.python-version` for local development. The package also supports the versions listed in `pyproject.toml`.
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) to create the environment, or an existing installation of the pinned interpreter with `venv` and `pip`.
+- The CPython 3.12 patch in `.python-version` for development. Select it with your version manager and verify `python3 --version` before creating the environment. The package supports the versions listed in `pyproject.toml`.
+- pip (Python package manager)
 - git
 
 ### Setup Development Environment
@@ -32,7 +32,7 @@ git clone https://github.com/Smart-AI-Memory/attune-ai.git
 cd attune-ai
 
 # Create virtual environment
-uv venv --seed venv
+python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 # Install in development mode with the dev tooling the test suite

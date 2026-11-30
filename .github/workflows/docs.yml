@@ -111,7 +111,7 @@ jobs:
         shell: bash
         run: |
           pip install 'uv==0.9.22'
-          uv export --locked --all-extras --no-emit-project --no-hashes \
+          uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
             -o "$RUNNER_TEMP/ci-constraints.txt"
           pip install -e ".[dev,developer]" pathspec pyyaml \
             -c "$RUNNER_TEMP/ci-constraints.txt"
@@ -156,7 +156,7 @@ jobs:
         shell: bash
         run: |
           pip install 'uv==0.9.22'
-          uv export --locked --all-extras --no-emit-project --no-hashes \
+          uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
             -o "$RUNNER_TEMP/ci-constraints.txt"
           pip install -e ".[dev,developer]" pathspec \
             -c "$RUNNER_TEMP/ci-constraints.txt"
