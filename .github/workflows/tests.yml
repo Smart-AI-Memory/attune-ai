@@ -130,7 +130,8 @@ jobs:
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
-        python-version: ${{ matrix.python-version }}
+        # The Linux 3.12 lane reads the exact patch from .python-version.
+        python-version: ${{ (runner.os != 'Linux' || matrix.python-version != '3.12') && matrix.python-version || '' }}
         cache: 'pip'
         cache-dependency-path: |
           pyproject.toml
@@ -164,7 +165,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[dev] -c "$RUNNER_TEMP/ci-constraints.txt"
 
@@ -320,7 +321,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[dev] -c "$RUNNER_TEMP/ci-constraints.txt"
 
@@ -407,7 +408,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[dev] -c "$RUNNER_TEMP/ci-constraints.txt"
 
@@ -561,7 +562,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e . -c "$RUNNER_TEMP/ci-constraints.txt"
         pip install 'black==24.10.0' 'ruff==0.15.21' 'bandit[toml]==1.9.4'
@@ -714,7 +715,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install 'uv==0.9.22'
-        uv export --locked --all-extras --no-emit-project --no-hashes \
+        uv export --locked --all-extras --no-emit-project --no-hashes --python "$(python -c 'import sys; print(sys.executable)')" \
           -o "$RUNNER_TEMP/ci-constraints.txt"
         pip install -e .[software] -c "$RUNNER_TEMP/ci-constraints.txt"
 
