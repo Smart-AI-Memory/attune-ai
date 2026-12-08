@@ -20,7 +20,7 @@ We are committed to providing a welcoming and inclusive environment. Please be r
 
 ### Prerequisites
 
-- Python 3.10 or higher
+- The CPython 3.12 patch in `.python-version` for development. Select it with your version manager and verify `python3 --version` before creating the environment. The package supports the versions listed in `pyproject.toml`.
 - pip (Python package manager)
 - git
 
