@@ -86,3 +86,14 @@ python3 scripts/project-harness-walkthroughs.py --check
 
 This source change proposes a website cutover. It does not grant merge,
 production publication, account-setting or routing-setting authority.
+
+## Documentation landing page
+
+The primary installation link on /docs uses the Harness release version
+and immutable documentation commit in website/lib/harness-docs-install.json.
+Update those together after publication is confirmed. From website/, run
+`node scripts/check-harness-docs-links.mjs` to verify the package version and
+the pinned guide targets before publishing. Keep the retained Help export
+labeled with its own version until it can be regenerated from a matching
+source. This release check does not run inside Help or add a network
+dependency to the installed package.

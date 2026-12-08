@@ -1,4 +1,4 @@
-import { HARNESS_PUBLISHED_VERSION, HARNESS_RELEASE_NOTICE, HARNESS_PREPARATION_NOTICE, HARNESS_GET_STARTED, HARNESS_PREPARATION, HARNESS_QUALIFICATION_URL, HARNESS_SOURCE_ROOT } from '@/lib/harness-release';
+import { HARNESS_PUBLISHED_VERSION, HARNESS_PREPARATION_NOTICE, HARNESS_GET_STARTED, HARNESS_PREPARATION, HARNESS_DOCS_INSTALL_ROOT, HARNESS_DOCS_INSTALL, HARNESS_DOCS_INSTALL_URL, HARNESS_DOCS_PACKAGE_URL, HARNESS_DOCS_RELEASE_RECORD_URL } from '@/lib/harness-release';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
@@ -123,22 +123,23 @@ export default function DocsPage() {
         <section id="harness-docs" className="py-20">
           <div className="container max-w-5xl">
             <h2 className="text-4xl font-bold mb-4">Start with Attune Harness</h2>
-            <p className="text-xl text-[var(--text-secondary)] mb-6"><Link className="underline" href={HARNESS_GET_STARTED}>Get started with published Harness {HARNESS_PUBLISHED_VERSION}: install it and check a local result.</Link></p>
+            <p className="text-xl text-[var(--text-secondary)] mb-6"><a className="underline" href={HARNESS_DOCS_INSTALL_URL}>Install published Harness {HARNESS_DOCS_INSTALL.version} and check a local result.</a></p>
             <p className="text-xl text-[var(--text-secondary)] mb-6">Define a useful next step, build or repair within scope, check the result, and return with the context intact. Choose a workflow from the guide; command syntax is available when you need it.</p>
             <div className="flex flex-wrap gap-4 mb-6">
-              <Link className="btn btn-primary" href={HARNESS_GET_STARTED}>Install Harness {HARNESS_PUBLISHED_VERSION}</Link>
-              <a className="btn btn-outline" href={`${HARNESS_SOURCE_ROOT}/docs/cli-guide.md`}>Read the Harness guide</a>
-              <a className="btn btn-outline" href={HARNESS_QUALIFICATION_URL}>Check the qualification limits</a>
+              <a className="btn btn-primary" href={HARNESS_DOCS_INSTALL_URL}>Install Harness {HARNESS_DOCS_INSTALL.version}</a>
+              <a className="btn btn-outline" href={HARNESS_DOCS_PACKAGE_URL}>View this version on PyPI</a>
+              <a className="btn btn-outline" href={HARNESS_DOCS_RELEASE_RECORD_URL}>Check the qualification limits</a>
             </div>
+            <p className="text-sm text-[var(--text-secondary)] mb-4">Using Harness {HARNESS_PUBLISHED_VERSION}? <Link className="underline" href={HARNESS_GET_STARTED}>Open the retained Help guide for that version.</Link></p>
             <p className="text-sm text-[var(--text-secondary)]">Claude Code and Codex have documented setup paths. Native planning and building remain experimental; Antigravity integration is unverified here. Intent acceptance is separate from paid execution permission.</p>
-            <p className="text-sm text-[var(--text-secondary)] mt-4">Harness does not yet replace every Attune AI workflow. <a className="underline" href={`${HARNESS_SOURCE_ROOT}/docs/migration.md`}>Review the migration boundaries</a> before changing an existing setup.</p>
+            <p className="text-sm text-[var(--text-secondary)] mt-4">Harness does not yet replace every Attune AI workflow. <a className="underline" href={`${HARNESS_DOCS_INSTALL_ROOT}/docs/migration.md`}>Review the migration boundaries</a> before changing an existing setup.</p>
           </div>
         </section>
 
         <section id="release-preparation" className="py-10">
           <div className="container max-w-5xl">
             <h2 className="text-3xl font-bold mb-4">Explore the archived Harness 1.7.0 preparation guide</h2>
-            <p className="text-[var(--text-secondary)] mb-4">{HARNESS_RELEASE_NOTICE} {HARNESS_PREPARATION_NOTICE}</p>
+            <p className="text-[var(--text-secondary)] mb-4">{HARNESS_PREPARATION_NOTICE}</p>
             <Link className="btn btn-outline" href={HARNESS_PREPARATION}>Read the preparation walkthroughs and their limits</Link>
           </div>
         </section>
@@ -149,7 +150,7 @@ export default function DocsPage() {
             <h2 className="text-4xl font-bold mb-4">Historical Harness 1.4.0 Quick Start</h2>
             <p className="text-xl text-[var(--text-secondary)] mb-6">
               Install Harness and try a small local check before connecting an agent.
-              This retained setup uses the released 1.4.0 package. <Link className="underline" href={HARNESS_GET_STARTED}>Use the Help Center for current published instructions.</Link>
+              This retained setup uses the released 1.4.0 package. <a className="underline" href={HARNESS_DOCS_INSTALL_URL}>Use the published installation guide for current instructions.</a>
             </p>
             <p className="text-[var(--text-secondary)] mb-8">
               You need Python 3.10 or later. Start in a new working directory and
@@ -273,9 +274,9 @@ export default function DocsPage() {
                 ))}
               </div>
               <div className="flex flex-wrap gap-4 mb-12">
-                <Link href={HARNESS_GET_STARTED} className="btn btn-primary">Get started with Harness</Link>
-                <a href={`${HARNESS_SOURCE_ROOT}/docs/cli-guide.md`} className="btn btn-outline">Read the release guide</a>
-                <a href={`${HARNESS_SOURCE_ROOT}/docs/migration.md`} className="btn btn-outline">Check migration boundaries</a>
+                <a href={HARNESS_DOCS_INSTALL_URL} className="btn btn-primary">Get started with Harness</a>
+                <a href={`${HARNESS_DOCS_INSTALL_ROOT}/docs/cli-guide.md`} className="btn btn-outline">Read the Harness {HARNESS_DOCS_INSTALL.version} CLI guide</a>
+                <a href={`${HARNESS_DOCS_INSTALL_ROOT}/docs/migration.md`} className="btn btn-outline">Check migration boundaries</a>
                 <a href="/faq" className="btn btn-outline">Full FAQ and project references</a>
               </div>
               <details id="attune-ai-reference-questions" className="border border-[var(--border)] rounded-lg p-6">
