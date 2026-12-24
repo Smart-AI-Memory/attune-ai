@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { generateMetadata } from '@/lib/metadata';
-import { HARNESS_CURRENT_INSTALL_URL, HARNESS_SOURCE_ROOT } from '@/lib/harness-release';
+import { HARNESS_CURRENT_INSTALL_URL, HARNESS_PUBLISHED_VERSION, HARNESS_SOURCE_ROOT } from '@/lib/harness-release';
 import styles from './page.module.css';
 
 const SOURCE = 'https://github.com/Smart-AI-Memory/attune-harness/blob/f2baa8b1f9c0acaab2109cbc7facfb029c596586';
@@ -10,8 +10,8 @@ const RELEASE_RUN = 'https://github.com/Smart-AI-Memory/attune-harness/actions/r
 const COURSE_REVIEW = 'https://github.com/Smart-AI-Memory/attune-harness/blob/af5d0baeffb34844b0ce55c3d6c10e74ca128637/docs/windows-course-validation-1.8.1.md';
 
 export const metadata = generateMetadata({
-  title: 'Windows compatibility — Attune Harness 1.8.1',
-  description: 'Windows 11, PowerShell and ARM64 guidance for Attune Harness 1.8.1: tested configurations, the path-quoting fix and remaining validation work.',
+  title: 'Install Attune Harness on Windows',
+  description: 'Install the published release on Windows and review version-specific PowerShell, x64 and ARM64 test results.',
   url: 'https://smartaimemory.com/harness/windows/',
 });
 
@@ -26,17 +26,17 @@ export default function WindowsCompatibilityPage() {
           </nav>
 
           <header className={styles.hero}>
-            <p className={styles.eyebrow}>Attune Harness 1.8.1 · Course results updated November 18, 2026</p>
+            <p className={styles.eyebrow}>Attune Harness {HARNESS_PUBLISHED_VERSION}</p>
             <h1>Work with Harness on Windows.</h1>
-            <p className={styles.intro}>Harness 1.8.1 is available on PyPI. It fixes prepared PowerShell commands containing Windows paths with spaces, special characters and trailing backslashes. Choose your configuration and see what the tests establish.</p>
+            <p className={styles.intro}>Install Harness {HARNESS_PUBLISHED_VERSION} from PyPI. The compatibility results below describe earlier releases, including the PowerShell path fix in 1.8.1.</p>
             <div className={styles.actions}>
               <a href="#configurations" className={styles.primary}>Check your configuration</a>
-              <Link href={HARNESS_CURRENT_INSTALL_URL}>Install published 1.8.1</Link>
+              <Link href={HARNESS_CURRENT_INSTALL_URL}>Install Harness {HARNESS_PUBLISHED_VERSION}</Link>
             </div>
           </header>
 
           <section className={styles.section} aria-labelledby="changes-title">
-            <h2 id="changes-title">What improves in 1.8.1</h2>
+            <h2 id="changes-title">What improved in 1.8.1</h2>
             <div className={styles.benefits}>
               <article>
                 <h3>Keep your paths intact</h3>
@@ -88,7 +88,7 @@ export default function WindowsCompatibilityPage() {
           <section className={styles.section} aria-labelledby="architecture-title">
             <h2 id="architecture-title">Choose the right Python architecture</h2>
             <p>An ARM64 Windows device can run x64 Python under emulation. Use x64 CPython 3.12 for the published-package installation path without a custom wheelhouse. The newer native ARM64 experiment used a separate interpreter and locally built dependencies.</p>
-            <p>To compare your machine with the recorded desktop configurations, use x64 CPython 3.12 in a fresh environment on fixed local NTFS. Keep existing working environments and saved tasks intact. Start with the <a href={`${HARNESS_SOURCE_ROOT}/docs/installation.md#install-181-with-pipx-or-a-virtual-environment`}>1.8.1 installation guide</a>, then choose a <a href={`${SOURCE}/docs/supported-journeys.md#windows-capabilities-and-reliability`}>documented Windows workflow</a>.</p>
+            <p>To compare your machine with the recorded desktop configurations, use x64 CPython 3.12 in a fresh environment on fixed local NTFS. Keep existing working environments and saved tasks intact. Start with the <Link href={HARNESS_CURRENT_INSTALL_URL}>current installation guide</Link>, then choose a <a href={`${HARNESS_SOURCE_ROOT}/docs/supported-journeys.md#windows-capabilities-and-reliability`}>documented Windows workflow</a>.</p>
             <p>For the reporting tutorial, open <Link href="/harness/help/get-started/">Get Started</Link> and follow the Windows PowerShell 5.1 or 7 commands. The course uses the selected Python executable directly; it does not require environment activation or a PowerShell execution-policy change. Review the plan checkpoint before accepting it, then authorize BUILD separately.</p>
             <p>Record the hardware architecture, Windows build, Python version and architecture, shell version, and installed Harness version with each result. Python reporting <code>win-amd64</code> identifies its target architecture; it does not prove that the hardware is x64.</p>
           </section>
@@ -99,7 +99,7 @@ export default function WindowsCompatibilityPage() {
             <p>The documentary review completed while correctly leaving its conclusion unknown and acceptance unverified. The original diagnostic wrapper failed while decoding output; the later staged checks passed separately. These results establish the listed operations, not a pass for the original all-in-one checker or full platform qualification.</p>
             <h3>Upstream build validation</h3>
             <p>Separate tests of newer upstream source passed on the same native ARM64 Python: <a href="https://github.com/openai/tiktoken/pull/634#issuecomment-6933942152">33 tiktoken tests</a> and <a href="https://github.com/pyca/cryptography/pull/15350#issuecomment-6933962883">4,714 cryptography tests, with 45 skips</a>. These development builds are different from Harness 1.8.1&apos;s pinned dependencies. The <a href="https://github.com/pyca/cryptography/issues/16016">Nox coverage-selection issue</a> was filed separately.</p>
-            <p>To remove the custom-wheel step, compatible ARM64 wheels need to be published upstream, then adopted and qualified in a future Harness release. The current 1.8.1 pins and published files remain unchanged.</p>
+            <p>To remove the custom-wheel step, compatible ARM64 wheels need to be published upstream, then adopted and qualified in a future Harness release. The 1.8.1 evidence above records those exact dependency pins.</p>
           </section>
 
           <section className={styles.section} aria-labelledby="remaining-title">
