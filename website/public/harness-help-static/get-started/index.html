@@ -19,7 +19,7 @@
   <div class="help-shell">
     <aside class="help-sidebar">
       <nav aria-label="Help topics"><a href="/harness/help/">Help Center overview</a><a class="help-featured-nav" href="/harness/help/get-started/" aria-current="page">Get started with Harness</a><a class="help-featured-nav" href="/harness/help/get-started/#set-up-the-practice-folder">Set up the reporting course</a><a class="help-featured-nav" href="/harness/help/goals/">Browse all goals</a><ol><li><a href="/harness/help/goals/">What do you want to accomplish?</a></li><li><a href="/harness/help/ai-tools-and-integrations/">AI tools and integrations</a></li><li><a href="/harness/help/troubleshooting/">Troubleshooting</a></li><li><a href="/harness/help/dependencies/">Dependencies and reference</a></li><li><a href="/harness/help/archive/">Documentation archive</a></li></ol></nav>
-      <p class="help-version">Current release: Harness <strong>1.8.1</strong><br>Each guide states its version and publication status. Superseded instructions are in the archive.</p>
+      <p class="help-version">Current release: Harness <strong>1.10.0</strong><br>Each guide states its version and publication status. Superseded instructions are in the archive.</p>
     </aside>
     <main id="main-content" tabindex="-1" class="help-main">
 <nav aria-label="Breadcrumb" class="help-breadcrumb"><a href="/harness/help/">Help Center</a> / <span aria-current="page">Get started with Harness</span></nav><h1>Get started with Harness</h1><p class="help-lead">Install Harness, check a local result and connect your assistant.</p>
@@ -27,6 +27,7 @@
 <ul>
 <li><a href="#install-harness">Install Harness</a></li>
 <li><a href="#check-a-local-result">Check a local result</a></li>
+<li><a href="#improve-a-workflow">Improve a workflow</a></li>
 <li><a href="#set-up-the-practice-folder">Set up the practice folder</a><ul>
 <li><a href="#check-the-prerequisites">Check the prerequisites</a></li>
 <li><a href="#create-the-course-environment">Create the course environment</a></li>
@@ -46,30 +47,59 @@
 <ul>
 <li>For the reporting course, <a href="#set-up-the-practice-folder">set up the practice folder</a>. That setup includes its own Harness installation.</li>
 <li>For a quick local demo, <a href="#install-harness">install Harness</a>, then <a href="#check-a-local-result">check a local result</a>.</li>
+<li>To improve a workflow, <a href="#improve-a-workflow">check whether your installation supports a review</a>.</li>
 </ul>
 <span class="help-anchor" id="set-up-an-isolated-environment" aria-hidden="true"></span><span class="help-anchor" id="install-harness-160" aria-hidden="true"></span><span class="help-anchor" id="install-harness-170" aria-hidden="true"></span><span class="help-anchor" id="prepare-for-160-separately" aria-hidden="true"></span><h2 id="install-harness">Install Harness<a class="headerlink" href="#install-harness" title="Permanent link">&para;</a></h2>
 <p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> if needed.
-<a href="https://pypi.org/project/attune-harness/1.8.1/">Harness 1.8.1 is published on PyPI</a>
+<a href="https://pypi.org/project/attune-harness/1.10.0/">Harness 1.10.0 is published on PyPI</a>
 and requires Python 3.12 or later. Keep a working installation intact while
-<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/installation.md#upgrade-and-keep-a-rollback-path">checking an upgrade in a separate environment</a>.</p>
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/installation.md#upgrade-and-keep-a-rollback-path">checking an upgrade in a separate environment</a>.</p>
 <p>Choose the commands for your terminal. On Windows, open <strong>Windows PowerShell</strong>
 or <strong>PowerShell 7</strong> as your normal user. This route selects x64 Python explicitly,
 including on an ARM64 Windows device where it runs under emulation.</p>
-<pre><code class="language-powershell">uv tool install --python cpython-3.12-windows-x86_64-none 'attune-harness==1.8.1'
+<pre><code class="language-powershell">uv tool install --python cpython-3.12-windows-x86_64-none 'attune-harness==1.10.0'
 </code></pre>
 <p>Native Windows ARM64 Python requires separately built dependency wheels. See the
 <a href="https://smartaimemory.com/harness/windows/">current compatibility results</a> and
-<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/installation.md#install-181-with-pipx-or-a-virtual-environment">other installation options</a>.</p>
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/installation.md#install-1100-with-pipx-or-a-virtual-environment">other installation options</a>.</p>
 <p>On macOS or Linux, install with:</p>
-<pre><code class="language-sh">uv tool install --python 3.12 'attune-harness==1.8.1'
+<pre><code class="language-sh">uv tool install --python 3.12 'attune-harness==1.10.0'
 </code></pre>
 <h2 id="check-a-local-result">Check a local result<a class="headerlink" href="#check-a-local-result" title="Permanent link">&para;</a></h2>
+<p>On macOS or Linux, open a new terminal and check which command will run.</p>
+<pre><code class="language-sh">uv tool list --show-paths
+command -v attune-harness
+</code></pre>
+<p>Find <code>attune-harness v1.10.0</code> in the list. If it's missing, check the install
+output before continuing. Compare the path on the <code>- attune-harness</code> line
+with the result of <code>command -v</code>. An older version can pass the same demo.</p>
+<p>If the paths differ or <code>command -v</code> prints nothing, use the full path on the
+<code>- attune-harness</code> line under <code>attune-harness v1.10.0</code>. Run this command:</p>
+<pre><code class="language-sh">IFS= read -r harness_executable
+</code></pre>
+<p>Paste the listed path without quotes and press Enter. Then run:</p>
+<pre><code class="language-sh">test -x &quot;$harness_executable&quot; &amp;&amp; &quot;$harness_executable&quot;
+</code></pre>
+<p>If the listed file is missing or isn't executable, check the install output.
+If uv still lists <code>attune-harness v1.10.0</code>, follow the README steps to
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/f9748f3410d9d6155db41b9be29da58a8d2c6ec7/README.md#check-a-local-result">run the demo from the tool's own directory</a>.
+Continue with that executable only after the demo reports <code>"status": "verified"</code>.</p>
+<p>If the paths match or you use PowerShell, use the short command instead.</p>
 <pre><code class="language-sh">attune-harness
 </code></pre>
 <p>Look for <code>"status": "verified"</code>. This is the local demo, not a completed course
 build. You can complete the reporting exercise without an assistant account or
-API key. If the command is not found, follow the
+API key. If the paths differ, keep using the full executable path until you
+correct your shell’s search path. If the command is missing, follow the
 <a href="https://docs.astral.sh/uv/concepts/tools/#the-bin-directory">uv tool path instructions</a>.</p>
+<h2 id="improve-a-workflow">Improve a workflow<a class="headerlink" href="#improve-a-workflow" title="Permanent link">&para;</a></h2>
+<p>Harness 1.10.0 can compare a failing pytest check with the result after a
+proposed change.</p>
+<p>Use the <a href="#check-a-local-result">executable you checked</a> with <code>--help-all</code>.
+If the list omits <code>improve</code>, stop here. Otherwise, follow
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/cli-guide.md#review-a-measured-improvement">Review a measured improvement</a>
+to choose the test and files or reopen a saved comparison. Recording a
+decision does not apply the change.</p>
 <span class="help-anchor" id="prepare-the-release-examples" aria-hidden="true"></span><span class="help-anchor" id="build-your-first-report-offline" aria-hidden="true"></span><h2 id="set-up-the-practice-folder">Set up the practice folder<a class="headerlink" href="#set-up-the-practice-folder" title="Permanent link">&para;</a></h2>
 <p>Build and check an HTML report from six sample activity entries. You can
 <a href="/harness/learn/reporting/assets/example/expected/activity-report.html">preview the sample report</a>.
@@ -108,24 +138,24 @@ uv venv --python cpython-3.12-windows-x86_64-none .venv
 </code></pre>
 <p>After uv reports that it created the environment, install the course packages:</p>
 <pre><code class="language-powershell">$COURSE_PYTHON = Join-Path $COURSE_WORK '.venv\Scripts\python.exe'
-uv pip install --python $COURSE_PYTHON -r requirements-practice.txt 'attune-harness==1.8.1'
+uv pip install --python $COURSE_PYTHON -r requirements-practice.txt 'attune-harness==1.10.0'
 </code></pre>
 <p>Check the selected environment:</p>
 <pre><code class="language-powershell">&amp; $COURSE_PYTHON -c &quot;import sys, sysconfig; from importlib.metadata import version; print(sys.executable); print(sys.version); print(sysconfig.get_platform()); print('Harness', version('attune-harness')); print('pytest', version('pytest'))&quot;
 </code></pre>
-<p>Look for Python 3.12, <code>win-amd64</code>, Harness 1.8.1 and pytest 9.1.1. The executable
+<p>Look for Python 3.12, <code>win-amd64</code>, Harness 1.10.0 and pytest 9.1.1. The executable
 must be inside this folder's <code>.venv</code>. No activation script or execution-policy
 change is needed: the course calls this Python executable directly.</p>
 <p><strong>macOS/Linux — Bash or Zsh</strong></p>
 <pre><code class="language-sh">COURSE_WORK=&quot;$(pwd -P)&quot; &amp;&amp;
 uv venv --python 3.12 .venv &amp;&amp;
 COURSE_PYTHON=&quot;$COURSE_WORK/.venv/bin/python&quot; &amp;&amp;
-uv pip install --python &quot;$COURSE_PYTHON&quot; -r requirements-practice.txt 'attune-harness==1.8.1'
+uv pip install --python &quot;$COURSE_PYTHON&quot; -r requirements-practice.txt 'attune-harness==1.10.0'
 </code></pre>
 <p>Then check the environment:</p>
 <pre><code class="language-sh">&quot;$COURSE_PYTHON&quot; -c &quot;import sys; from importlib.metadata import version; print(sys.executable); print(sys.version); print('Harness', version('attune-harness')); print('pytest', version('pytest'))&quot;
 </code></pre>
-<p>Look for Python 3.12, Harness 1.8.1 and pytest 9.1.1, with the executable inside
+<p>Look for Python 3.12, Harness 1.10.0 and pytest 9.1.1, with the executable inside
 this folder's <code>.venv</code>. No activation is needed.</p>
 <p>If you already have a separate compatible environment, set <code>COURSE_WORK</code> to the
 extracted course folder and <code>COURSE_PYTHON</code> to that environment's full Python
@@ -134,8 +164,14 @@ path using your shell's syntax. Check its versions before continuing. The
 identify actual recorded runs; installation alone does not qualify the course.</p>
 <p>Keep this terminal open for lesson 2. Choose the same <strong>Command shell</strong> in the
 course. You can run the rest of the reporting exercise offline. Lesson 2 first
-prepares a draft; you review its checkpoint and authorize the build separately.
-If preparation stops, keep the practice folder. Copy the exact command and
+prepares a draft; you review its checkpoint and authorize the build separately.</p>
+<p><strong>Closed the terminal?</strong> In the original extracted folder, follow
+<a href="/harness/learn/reporting/03-return/read.html#section-1">Start from a new terminal in lesson 3</a>
+to restore the course paths. Repeat the version check above for your shell.
+Stop if the Python path or versions differ. If you saved a draft, check its
+status in lesson 3 instead of running practice setup again. If you have
+yet to create the practice project, start with practice setup in lesson 2.</p>
+<p>If preparation stops, keep the practice folder. Copy the exact command and
 printed error when asking your assistant, teammate or
 <a href="https://github.com/Smart-AI-Memory/attune-harness/issues">Harness support</a> for help.
 If the error names a <code>practice-diagnostics-*</code> folder, keep it too: <code>failure.json</code>
@@ -151,7 +187,7 @@ you are ready to work on your own project:</p>
 <li><a href="https://github.com/Smart-AI-Memory/attune-harness#claude-code">Set up Claude Code</a>.</li>
 </ul>
 <span class="help-anchor" id="choose-the-next-outcome" aria-hidden="true"></span><h2 id="choose-goal-driven-development">Choose goal-driven development<a class="headerlink" href="#choose-goal-driven-development" title="Permanent link">&para;</a></h2>
-<p>Read <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/cli-guide.md#how-people-and-ai-work-together">How people and AI work together</a>
+<p>Read <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/cli-guide.md#how-people-and-ai-work-together">How people and AI work together</a>
 to understand your decisions and the AI's role in carrying out accepted work.</p>
 <p>Start with a small outcome in a project you know. Ask your assistant to help
 prepare the plan for your review.</p>
@@ -174,30 +210,29 @@ for an existing worked example and review points. The worksheet records proposed
 wording; copying a prompt or preparing a draft does not dispatch a model,
 approve the spec or start implementation.</p>
 <p>A reviewed spec still needs a supported, accepted plan before a build can start.
-The <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/cli-guide.md#plan-and-build">plan-and-build guide</a>
+The <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/cli-guide.md#plan-and-build">plan-and-build guide</a>
 explains that procedure. If you already have a supported Markdown plan, follow
-the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/cli-guide.md#importing-a-plan-from-another-project">plan import instructions</a>
+the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/cli-guide.md#importing-a-plan-from-another-project">plan import instructions</a>
 and review the imported scope before acceptance.</p>
 <h2 id="keep-a-working-setup">Keep a working setup<a class="headerlink" href="#keep-a-working-setup" title="Permanent link">&para;</a></h2>
 <ul>
-<li>If you already use Harness, <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/README.md#upgrade-and-keep-a-rollback-path">check the update in a separate environment</a>
-  before switching. See the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/migration.md">migration guide</a>
+<li>If you already use Harness, <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/README.md#upgrade-and-keep-a-rollback-path">check the update in a separate environment</a>
+  before switching. See the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/migration.md">migration guide</a>
   for saved tasks, memory, and host settings.</li>
 <li>If your shell can't find the command, <a href="https://docs.astral.sh/uv/concepts/tools/#tool-executables">add the uv tool directory to your path</a>.
-  See the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/installation.md#install-181-with-pipx-or-a-virtual-environment">installation guide</a>
+  See the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/installation.md#install-1100-with-pipx-or-a-virtual-environment">installation guide</a>
   for pipx and virtual environments.</li>
-<li>Check the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/supported-journeys.md#windows-capabilities-and-reliability">supported Windows configurations</a>
-  and <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/README.md#optional-integrations">optional integrations</a>
+<li>Check the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/supported-journeys.md#windows-capabilities-and-reliability">supported Windows configurations</a>
+  and <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/README.md#optional-integrations">optional integrations</a>
   if you need them.</li>
 </ul>
 <span class="help-anchor" id="prepare-the-151-practice-examples" aria-hidden="true"></span><span class="help-anchor" id="sources-and-verification-limits" aria-hidden="true"></span><span class="help-anchor" id="review-170-preparation-separately" aria-hidden="true"></span><h2 id="sources-and-verification">Sources and verification<a class="headerlink" href="#sources-and-verification" title="Permanent link">&para;</a></h2>
 <p>Find the <a href="/harness/help/1-5-1/#prepare-the-151-practice-examples">archived practice setup</a>
 and other historical walkthroughs in the <a href="/harness/help/archive/">documentation archive</a>.</p>
-<p>Read the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/CHANGELOG.md">changelog</a>
+<p>Read the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/CHANGELOG.md">changelog</a>
 for changes and deprecation notices. If an upgrade requires action, see the
-<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/main/docs/migration.md">migration guide</a>.
-The <a href="https://github.com/Smart-AI-Memory/attune-harness/releases">release history</a>
-identifies the source and artifacts for each published version. Historical
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/migration.md">migration guide</a>.
+The <a href="https://pypi.org/project/attune-harness/1.10.0/#files">PyPI files page</a> lists the 1.10.0 distributions and their hashes. Historical
 walkthroughs keep their original versions and verification limits.</p></article>
       <nav class="help-next" aria-label="Continue learning"><a href="/harness/help/">Current help topics</a><a href="/harness/help/archive/">Archive</a><a href="#main-content">Back to top</a></nav>
     </main>
