@@ -19,10 +19,10 @@
   <div class="help-shell">
     <aside class="help-sidebar">
       <nav aria-label="Help topics"><a href="/harness/help/">Help Center overview</a><a class="help-featured-nav" href="/harness/help/get-started/">Get started with Harness</a><a class="help-featured-nav" href="/harness/help/get-started/#set-up-the-practice-folder">Set up the reporting course</a><a class="help-featured-nav" href="/harness/help/goals/">Browse all goals</a><ol><li><a href="/harness/help/goals/">What do you want to accomplish?</a></li><li><a href="/harness/help/ai-tools-and-integrations/">AI tools and integrations</a></li><li><a href="/harness/help/troubleshooting/">Troubleshooting</a></li><li><a href="/harness/help/dependencies/" aria-current="page">Dependencies and reference</a></li><li><a href="/harness/help/archive/">Documentation archive</a></li></ol></nav>
-      <p class="help-version">Current release: Harness <strong>1.8.1</strong><br>Each guide states its version and publication status. Superseded instructions are in the archive.</p>
+      <p class="help-version">Current release: Harness <strong>1.10.0</strong><br>Each guide states its version and publication status. Superseded instructions are in the archive.</p>
     </aside>
     <main id="main-content" tabindex="-1" class="help-main">
-<nav aria-label="Breadcrumb" class="help-breadcrumb"><a href="/harness/help/">Help Center</a> / <span aria-current="page">Dependencies and reference</span></nav><p class="help-eyebrow">Attune Harness · 1.8.1</p><h1>Dependencies and reference</h1><p class="help-lead">Choose the required integration and find guidance for the version you use.</p><p class="help-version-note">These instructions describe published <strong>Harness 1.8.1</strong>. Check each walkthrough's verification limits.</p>
+<nav aria-label="Breadcrumb" class="help-breadcrumb"><a href="/harness/help/">Help Center</a> / <span aria-current="page">Dependencies and reference</span></nav><p class="help-eyebrow">Attune Harness · 1.10.0</p><h1>Dependencies and reference</h1><p class="help-lead">Choose the required integration and find guidance for the version you use.</p><p class="help-version-note">These instructions describe published <strong>Harness 1.10.0</strong>. Check each walkthrough's verification limits.</p>
 <nav class="help-contents" aria-label="On this page"><h2>On this page</h2><div class="toc">
 <ul>
 <li><a href="#what-the-inspected-base-install-supplies">What the inspected base install supplies</a></li>
@@ -36,7 +36,7 @@
 </div>
 </nav>
       <article class="help-prose"><span class="help-anchor" id="what-a-normal-130-install-supplies" aria-hidden="true"></span><span class="help-anchor" id="what-a-normal-150-install-supplies" aria-hidden="true"></span><h2 id="what-the-inspected-base-install-supplies">What the inspected base install supplies<a class="headerlink" href="#what-the-inspected-base-install-supplies" title="Permanent link">&para;</a></h2>
-<p><a href="/harness/help/get-started/#install-harness">Install Harness 1.8.1</a> with Python
+<p><a href="/harness/help/get-started/#install-harness">Install Harness 1.10.0</a> with Python
 3.12 or later. The base package installs these dependencies. It includes
 <code>attune-forms</code> for the Harness forms workflow.</p>
 <div class="help-table-scroll" tabindex="0" role="region" aria-label="Reference table, scroll horizontally if needed"><table>
@@ -55,12 +55,12 @@
 </tr>
 <tr>
 <td><code>attune-rag</code></td>
-<td><code>1.2.0</code></td>
+<td><code>1.2.2</code></td>
 <td>Local source retrieval</td>
 </tr>
 <tr>
 <td><code>attune-verify</code></td>
-<td><code>0.6.0</code></td>
+<td><code>0.6.1</code></td>
 <td>Supported verification checks</td>
 </tr>
 <tr>
@@ -90,8 +90,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Keep these versions when adding integrations to 1.8.1. See the
-<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/pyproject.toml">signed release's package metadata</a>
+<p>Keep these versions when adding integrations to 1.10.0. See the
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/pyproject.toml">release's package metadata</a>
 for the exact dependency declarations.</p>
 <h2 id="add-optional-integrations-only-when-needed">Add optional integrations only when needed<a class="headerlink" href="#add-optional-integrations-only-when-needed" title="Permanent link">&para;</a></h2>
 <div class="help-table-scroll" tabindex="0" role="region" aria-label="Reference table, scroll horizontally if needed"><table>
@@ -106,7 +106,7 @@ for the exact dependency declarations.</p>
 <tr>
 <td><code>redis</code></td>
 <td><code>redis</code> <code>5.3.1</code></td>
-<td>A separate Redis service that meets the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/cli-guide.md#redis-requirements">operation's requirements</a>.</td>
+<td>A separate Redis service that meets the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/cli-guide.md#redis-requirements">operation's requirements</a>.</td>
 </tr>
 <tr>
 <td><code>voyage</code></td>
@@ -116,12 +116,12 @@ for the exact dependency declarations.</p>
 <tr>
 <td><code>memory-native</code></td>
 <td><code>anthropic</code> <code>1.6.0</code>, <code>httpx2</code> <code>2.13.0</code></td>
-<td>Experimental native memory. See the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/qualification.md">qualification guide</a> for the tested profiles.</td>
+<td>Experimental native memory. See the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/qualification.md">qualification guide</a> for the tested profiles.</td>
 </tr>
 <tr>
 <td><code>plan-oauth</code></td>
 <td><code>Authlib</code> <code>1.9.3</code>, <code>joserfc</code> <code>1.8.0</code></td>
-<td>The <strong><code>openai-plan</code></strong> adapter requires macOS arm64 with CPython 3.12.2. See <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/participant-funding.md">participant funding</a> for consent and execution requirements.</td>
+<td>The <strong><code>openai-plan</code></strong> adapter requires macOS arm64 with CPython 3.12.2. See <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/participant-funding.md">participant funding</a> for consent and execution requirements.</td>
 </tr>
 <tr>
 <td><code>all</code></td>
@@ -132,36 +132,36 @@ for the exact dependency declarations.</p>
 </table></div>
 <p>For example, install the Redis extra in a selected, isolated Python 3.12
 environment:</p>
-<pre><code class="language-sh">python -m pip install 'attune-harness[redis]==1.8.1'
+<pre><code class="language-sh">python -m pip install 'attune-harness[redis]==1.10.0'
 </code></pre>
 <p>For uv or Windows instructions, follow the
-<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/installation.md#choose-optional-integrations-when-needed">1.8.1 installation guide</a>.</p>
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/installation.md#choose-optional-integrations-when-needed">1.10.0 installation guide</a>.</p>
 <h2 id="integrate-with-a-host">Integrate with a host<a class="headerlink" href="#integrate-with-a-host" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/codex-plugin.md">Codex plugin and standalone skill</a>: prepare the workflow plugin from the release source and install the Python runtime separately.</li>
-<li><a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/installation.md#connect-the-agent-and-open-a-first-task">Claude Code setup</a>: install the host plugin separately and check its version.</li>
-<li><a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/cli-guide.md">CLI and MCP guide</a>: configure participants, use task commands and set up MCP. Keep Harness and Attune AI in separate Python environments because they require different MCP SDK versions.</li>
+<li><a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/codex-plugin.md">Codex plugin and standalone skill</a>: prepare the workflow plugin from the release source and install the Python runtime separately.</li>
+<li><a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/installation.md#connect-the-agent-and-open-a-first-task">Claude Code setup</a>: install the host plugin separately and check its version.</li>
+<li><a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/cli-guide.md">CLI and MCP guide</a>: configure participants, use task commands and set up MCP. Keep Harness and Attune AI in separate Python environments because they require different MCP SDK versions.</li>
 </ul>
 <h2 id="read-guidance-for-your-version">Read guidance for your version<a class="headerlink" href="#read-guidance-for-your-version" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://github.com/Smart-AI-Memory/attune-harness/tree/v1.8.1/docs">Harness 1.8.1 release documentation</a></li>
+<li><a href="https://github.com/Smart-AI-Memory/attune-harness/tree/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs">Harness 1.10.0 release documentation</a></li>
 <li><a href="/harness/help/1-5-1/">Harness 1.5.1 guide</a> and <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/5929c18c542a667a8a175a06b67ca5f2f571b73a/help/dependencies.md">1.5.1 dependency reference</a></li>
 <li><a href="/harness/help/archive/">Documentation archive</a></li>
 </ul>
 <h2 id="changes-and-chronology">Changes and chronology<a class="headerlink" href="#changes-and-chronology" title="Permanent link">&para;</a></h2>
-<p>Read the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/release-notes-1.8.1.md">1.8.1 release notes</a>
-and <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/CHANGELOG.md">released changelog</a>
+<p>Read the <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/release-notes-1.10.0.md">1.10.0 release notes</a>
+and <a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/CHANGELOG.md">released changelog</a>
 for changes that affect upgrades.</p>
 <h2 id="sources-and-verification-limits">Sources and verification limits<a class="headerlink" href="#sources-and-verification-limits" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://pypi.org/project/attune-harness/1.8.1/">1.8.1 Python distribution</a>
-and its <a href="https://github.com/Smart-AI-Memory/attune-harness/tree/v1.8.1">signed source tag</a>
-identify the package pins. Use the
-<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/v1.8.1/docs/supported-journeys.md#windows-capabilities-and-reliability">1.8.1 Windows capability table</a>
+<p>The <a href="https://pypi.org/project/attune-harness/1.10.0/">1.10.0 Python distribution</a>
+and its <a href="https://github.com/Smart-AI-Memory/attune-harness/tree/dcc27a7403ba307a3d989b6a102734bb1a3059e5">source commit</a>
+identify the published package and source. Use the
+<a href="https://github.com/Smart-AI-Memory/attune-harness/blob/dcc27a7403ba307a3d989b6a102734bb1a3059e5/docs/supported-journeys.md#windows-capabilities-and-reliability">1.10.0 Windows capability table</a>
 to choose a profile. The <a href="/harness/help/verification.json">historical verification record</a>
 identifies the earlier walkthroughs and their environments.</p>
 <h2 id="160-redis-requirements-and-limits">1.6.0 Redis requirements and limits<a class="headerlink" href="#160-redis-requirements-and-limits" title="Permanent link">&para;</a></h2>
 <p>The <a href="/harness/help/release-1.6.0.json">1.6.0 release record</a> documents the
-original Redis 7.4.7 and Search 2.10.20 checks on macOS arm64. For 1.8.1,
+original Redis 7.4.7 and Search 2.10.20 checks on macOS arm64. For 1.10.0,
 use the operation-specific Redis requirements linked above. Keep existing
 service data, memory writers, and session hooks while checking an upgrade.</p></article>
       <nav class="help-next" aria-label="Continue learning"><a href="/harness/help/">Current help topics</a><a href="/harness/help/archive/">Archive</a><a href="#main-content">Back to top</a></nav>
