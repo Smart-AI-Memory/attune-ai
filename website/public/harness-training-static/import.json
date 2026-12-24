@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source_repository": "Smart-AI-Memory/attune-harness",
-  "source_commit": "212e274aff5e462b0d05b22354f5171998368de8",
-  "source_url": "https://github.com/Smart-AI-Memory/attune-harness/tree/212e274aff5e462b0d05b22354f5171998368de8",
+  "source_commit": "6ab60455ef1554da679d89d666275d9128b66fab",
+  "source_url": "https://github.com/Smart-AI-Memory/attune-harness/tree/6ab60455ef1554da679d89d666275d9128b66fab",
   "course": "reporting",
   "status": "published",
   "files": {
@@ -91,11 +91,11 @@
     "reporting/assets/media/favicon.svg": "dd3d6cdd88f1ab002ee6956a28e7c5d64910e38dce7cd5bc8b93c97656f5b6af",
     "reporting/assets/media/workflow.svg": "56832a49ddf63176be97d0fb02b7c5d563623c84b4306f3b0030593a166c1e96",
     "reporting/assets/reporting-example.zip": "f8420dee8eefb2413cb63a3a64b921e76099c798fb4fe7c2b91bbf27128fe352",
-    "reporting/assets/reporting-practice.zip": "52ade57bf4784fb0d1dc1693ab1c8b1849495fd8d8c9ab5fa0af7fd292be4bdd",
+    "reporting/assets/reporting-practice.zip": "fc0f4a51fa9cc335bbf9a4d5fab4017dd4f858552867eca12679f9a66df345bf",
     "reporting/assets/styles.css": "39847b9f114aad3260cc9856a72f116dc3311a1f61ee19ba52ace94c3427e697",
     "reporting/development-paths.html": "5df6da25cbdc07f0e28bee8bb6ab866f9bf3d932e219871a0ac38329b1cdab31",
     "reporting/index.html": "dfc7e020e8fb3d029710e30c5d98ba89ff4f34e941e06523c3ef41c2362bd777",
-    "reporting/practice.py": "335b6bc56487ba400f5998270fcbf70b94c155df0c6059a996ecf577ce5c4f91",
+    "reporting/practice.py": "ebe4d782011f527384b6f007cb963ed0138dd387bf7180f386913174a1d1be85",
     "reporting/requirements-practice.txt": "3a2bf3b80cdce6486b4c6e3f5dede7970f048c172c36def75b5d3f0f61522088",
     "reporting/setup.html": "1b8ff85ed641e3734d07bb22cb9195a3eb55ff0a52eb1aff24b4f98d494f81d2"
   }
