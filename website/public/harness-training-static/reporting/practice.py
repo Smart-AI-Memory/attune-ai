@@ -224,7 +224,7 @@ print(json.dumps({{"schema_version": 1,
         "git", "-C", str(project), "-c", "commit.gpgsign=false",
         "-c", "user.name=Offline practice", "-c", "user.email=practice@example.invalid",
         "commit", "-qm", "Prepare the offline reporting fixture\n\n"
-        + "Co-Authored-By: GPT-6 (Codex) <codex@openai.com>",
+        + "Model-assisted-by: Example model (Example provider)",
     ], "Could not commit the practice files. Check Git", step="git-commit")
     task = destination / "task"
     result = _run([

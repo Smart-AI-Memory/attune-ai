@@ -63,7 +63,7 @@ export default function Home() {
           <p className={styles["candidate"]}>The <Link href={HARNESS_GET_STARTED}>Help Center for Harness {HARNESS_PUBLISHED_VERSION}</Link> guides you through installation, a local check and assistant setup. Earlier walkthrough results retain their tested versions.</p>
           <p className={styles["candidate"]}>{HARNESS_PREPARATION_NOTICE} <Link href={HARNESS_PREPARATION}>Explore the archived 1.7.0 preparation guide</Link>.</p>
           <p className={styles["candidate"]}>Browser forms guide intake and intent approval. Each workflow retains its own execution permissions and checks.</p>
-          <p><Link href="/harness/windows/">Check Windows 11, PowerShell and ARM64 compatibility for Harness 1.8.1</Link>.</p>
+          <p><Link href="/harness/windows/">Install Harness on Windows and review Windows 11 compatibility results</Link>.</p>
           <details>
             <summary>Read the evidence and limits</summary>
             <p>In one exporter comparison, command-line checks found three defects that direct serializer checks had missed.</p>
